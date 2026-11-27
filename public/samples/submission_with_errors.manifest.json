@@ -1,0 +1,87 @@
+[
+  {
+    "code": "S02",
+    "row": "2",
+    "note": "student_id left blank"
+  },
+  {
+    "code": "S04",
+    "row": "6",
+    "note": "grade typed as '1' instead of '01'"
+  },
+  {
+    "code": "S05",
+    "row": "3",
+    "note": "impossible birth date"
+  },
+  {
+    "code": "S07",
+    "row": "4",
+    "note": "at_risk typed as 'Yes'"
+  },
+  {
+    "code": "E04",
+    "row": "5",
+    "note": "birth date set to the first day of school"
+  },
+  {
+    "code": "S06",
+    "row": "82",
+    "note": "negative days_present"
+  },
+  {
+    "code": "E01",
+    "row": "83",
+    "note": "exit date before entry date"
+  },
+  {
+    "code": "E02",
+    "row": "84",
+    "note": "exit_date filled in, exit_code blank"
+  },
+  {
+    "code": "E02",
+    "row": "85",
+    "note": "exit code 'ZZ' is not a valid code"
+  },
+  {
+    "code": "E03",
+    "row": "87",
+    "note": "entry date from the prior school year"
+  },
+  {
+    "code": "E05",
+    "row": "11",
+    "note": "14-year-old enrolled in grade 03"
+  },
+  {
+    "code": "A01",
+    "row": "162",
+    "note": "days_present larger than days_enrolled"
+  },
+  {
+    "code": "A02",
+    "row": "163",
+    "note": "absences do not add up to days enrolled"
+  },
+  {
+    "code": "A03",
+    "row": "164",
+    "note": "spring entrant reported 175 enrolled days"
+  },
+  {
+    "code": "S03",
+    "row": "242",
+    "note": "duplicate of row 7"
+  },
+  {
+    "code": "G03",
+    "row": "",
+    "note": "school 102: ell is N for every student"
+  },
+  {
+    "code": "G04",
+    "row": "",
+    "note": "school 101: 80 students vs 60 last year"
+  }
+]

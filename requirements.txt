@@ -1,0 +1,3 @@
+# Runtime dependencies (installed by Vercel for the API functions).
+pandas>=2.0,<3
+numpy>=1.24

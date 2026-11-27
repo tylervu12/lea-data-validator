@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEA Submission Validator</title>
+  <meta name="description" content="Check a school's enrollment and attendance submission for errors before it is loaded.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <div class="utility">
+    <div class="wrap">Independent portfolio project &middot; not affiliated with or endorsed by DC PCSB &middot; all sample data is synthetic</div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">LEA Submission<strong>Validator</strong></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#validate">Validate</a>
+        <a href="#checks">Checks</a>
+        <a href="#about">How it works</a>
+        <a class="nav-gh" href="https://github.com/tylervu12/lea-data-validator" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Enrollment &amp; attendance data</p>
+        <h1>Catch problems in a school's data submission before it reaches the warehouse.</h1>
+        <p class="lede">Upload a student-level CSV. The validator runs 19 checks (structure, enrollment, attendance and school-wide patterns) and tells the school exactly which rows to fix and how.</p>
+      </div>
+    </section>
+
+    <section id="validate" class="wrap section">
+      <div class="card upload-card">
+        <h2>Validate a submission</h2>
+
+        <form id="form" novalidate>
+          <label class="drop" id="drop" for="file">
+            <input type="file" id="file" accept=".csv,text/csv">
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 14h14v2H5v-2z"/></svg>
+            </span>
+            <span class="drop-title" id="file-label">Drop a CSV here or <u>choose a file</u></span>
+            <span class="drop-hint">Student-level file, up to 4 MB. <a href="/samples/submission_clean.csv" download>Download the template</a></span>
+          </label>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="year">School year</label>
+              <select id="year">
+                <option>2025-26</option>
+                <option>2024-25</option>
+                <option>2026-27</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prior">Prior-year counts <span class="opt">(optional JSON)</span></label>
+              <input type="file" id="prior" accept=".json,application/json">
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary" id="run" disabled>Run validation</button>
+            <span class="or">or try a sample:</span>
+            <button type="button" class="btn btn-ghost" data-sample="errors">File with errors</button>
+            <button type="button" class="btn btn-ghost" data-sample="clean">Clean file</button>
+          </div>
+          <p class="privacy">Files are checked in memory and never stored.</p>
+        </form>
+      </div>
+
+      <div id="message" class="message" role="alert" hidden></div>
+
+      <div id="results" aria-live="polite" hidden>
+        <div id="status" class="status"></div>
+
+        <div class="stats">
+          <div class="stat"><span class="stat-num" id="s-rows">0</span><span class="stat-label">Rows</span></div>
+          <div class="stat"><span class="stat-num" id="s-schools">0</span><span class="stat-label">Schools</span></div>
+          <div class="stat stat-error"><span class="stat-num" id="s-errors">0</span><span class="stat-label">Errors to fix</span></div>
+          <div class="stat stat-warning"><span class="stat-num" id="s-warnings">0</span><span class="stat-label">Warnings to confirm</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>By school</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="schools">
+              <thead>
+                <tr>
+                  <th scope="col">School</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="num">Students</th>
+                  <th scope="col" class="num">Errors</th>
+                  <th scope="col" class="num">Warnings</th>
+                  <th scope="col" class="num">Attendance rate</th>
+                  <th scope="col" class="num">Chronically absent</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Findings by check</h2>
+            <div class="card-tools">
+              <label class="toggle"><input type="checkbox" id="only-issues" checked> Only checks with issues</label>
+              <button type="button" class="btn btn-small" id="dl-csv">Download findings (CSV)</button>
+              <button type="button" class="btn btn-small" id="dl-json">Full report (JSON)</button>
+            </div>
+          </div>
+          <div id="check-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checks" class="band">
+      <div class="wrap section">
+        <h2 class="section-title">What gets checked</h2>
+        <p class="section-lede"><strong>Errors</strong> mean the row can't be loaded until the school fixes it. <strong>Warnings</strong> mean the value is unusual and the school should confirm it.</p>
+        <div id="reference" class="reference"></div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap section about">
+      <h2 class="section-title">How it works</h2>
+      <div class="about-grid">
+        <div>
+          <h3>1. Structure</h3>
+          <p>Are the columns there, are values filled in, and are dates, grades, day counts and Y/N flags in the right format? If columns are missing, validation stops here.</p>
+        </div>
+        <div>
+          <h3>2. Enrollment</h3>
+          <p>Do entry and exit dates make sense together and fall in the school year? Does each student's age fit their grade?</p>
+        </div>
+        <div>
+          <h3>3. Attendance</h3>
+          <p>Do present and absent days add up to days enrolled, and is days enrolled possible given when the student entered and left?</p>
+        </div>
+        <div>
+          <h3>4. School-wide</h3>
+          <p>Patterns across a whole school that usually mean an export problem: zero absences for everyone, an all-N subgroup flag, or a big swing from last year.</p>
+        </div>
+      </div>
+      <p class="stack">Built with Python, pandas and pytest (110+ unit tests), a framework-free JSON API on Vercel serverless functions, and a dependency-free HTML/CSS/JS front end. The same checks run from the command line, so they can gate a pipeline step in Airflow or CI. <a href="https://github.com/tylervu12/lea-data-validator" target="_blank" rel="noopener">Read the code and docs on GitHub</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>LEA Submission Validator &middot; a portfolio project by Tyler Vu.</p>
+      <p class="muted">Not affiliated with DC PCSB or OSSE. Schools, students and IDs in the sample files are fictional.</p>
+    </div>
+  </footer>
+
+  <template id="check-tpl">
+    <details class="check">
+      <summary>
+        <span class="check-code"></span>
+        <span class="check-name"></span>
+        <span class="badge"></span>
+      </summary>
+      <div class="check-body">
+        <p class="check-desc"></p>
+        <p class="check-fix"><strong>How to fix:</strong> <span></span></p>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead><tr><th scope="col">Row</th><th scope="col">School</th><th scope="col">Student</th><th scope="col">Column</th><th scope="col">Value</th><th scope="col">What's wrong</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="truncated" hidden>Showing the first 250. Download the CSV for all findings.</p>
+      </div>
+    </details>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
