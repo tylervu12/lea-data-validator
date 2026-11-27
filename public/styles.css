@@ -25,6 +25,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+section, .status { scroll-margin-top: 96px; }
 body {
   margin: 0;
   font-family: var(--body);
@@ -98,7 +99,7 @@ select, input[type=file]#prior { width: 100%; font: inherit; font-size: 16px; pa
 .btn-primary:disabled { background: #9aa6b2; border-color: #9aa6b2; cursor: not-allowed; }
 .btn-ghost { border-color: var(--line); color: var(--navy); }
 .btn-small { font-size: 14px; padding: 7px 14px; }
-.btn.loading { position: relative; color: transparent; }
+.btn.loading, .btn.loading:disabled { position: relative; color: transparent; }
 .btn.loading::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border: 3px solid #fff; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
