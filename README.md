@@ -65,7 +65,7 @@ scripts/dev_server.py  local server that mirrors the Vercel routes
 
 ## Prerequisites
 
-- Python 3.9+
+- Python 3.9+ (CI runs 3.10 and 3.12)
 - (Deploy only) Vercel CLI: `npm i -g vercel`
 
 ## Setup
